@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Thông tin cá nhân của học sinh hoặc giáo viên.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher"] },
+        "grade": { "type": "string", "enum": ["10", "11", "12"] },
+        "createdAt": { "type": "number", "description": "Timestamp" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "Roadmap": {
+      "title": "Roadmap",
+      "description": "Lộ trình học tập cá nhân hóa.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "stageId": { "type": "number" },
+        "weeks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "weekNumber": { "type": "number" },
+              "title": { "type": "string" },
+              "topics": { "type": "array", "items": { "type": "string" } },
+              "focus": { "type": "string" },
+              "duration": { "type": "string" }
+            }
+          }
+        },
+        "assessment": { "type": "object" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "stageId", "weeks", "assessment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Thông tin người dùng."
+    },
+    "/roadmaps/{roadmapId}": {
+      "schema": "Roadmap",
+      "description": "Lộ trình học tập."
+    }
+  }
+}
